@@ -1,0 +1,74 @@
+// ACCORDION
+document.querySelectorAll('.accordion-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const content = btn.nextElementSibling;
+        const maxHeight = content.style.maxHeight;
+        document.querySelectorAll('.accordion-content').forEach(c => c.style.maxHeight = null);
+        content.style.maxHeight = maxHeight ? null : content.scrollHeight + "px";
+    });
+});
+
+// ACESSIBILIDADE
+const root = document.documentElement;
+const aumentar = document.getElementById('aumentarFonte');
+const diminuir = document.getElementById('diminuirFonte');
+let fontSize = 16;
+
+aumentar.addEventListener('click', () => {
+    fontSize += 2;
+    root.style.fontSize = fontSize + "px";
+});
+
+diminuir.addEventListener('click', () => {
+    fontSize -= 2;
+    root.style.fontSize = fontSize + "px";
+});
+
+// MODO ESCURO
+const modoEscuro = document.getElementById('modoEscuro');
+modoEscuro.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+});
+
+// LEITURA DE VOZ
+let utterance;
+const lerTexto = document.getElementById('lerTexto');
+const pararLeitura = document.getElementById('pararLeitura');
+
+lerTexto.addEventListener('click', () => {
+    const conteudo = document.getElementById('conteudo').innerText;
+    utterance = new SpeechSynthesisUtterance(conteudo);
+    utterance.lang = 'pt-BR';
+    window.speechSynthesis.speak(utterance);
+});
+
+pararLeitura.addEventListener('click', () => {
+    window.speechSynthesis.cancel();
+});
+
+// MODO ESCURO - CSS dinâmico
+const cssDarkMode = `
+body.dark-mode {
+    background-color: #121212;
+    color: #f0f0f0;
+}
+
+body.dark-mode header.hero {
+    background: linear-gradient(135deg, #1c4966, #0d3b66);
+}
+
+body.dark-mode .card {
+    background-color: #1c4966;
+}
+
+body.dark-mode .formulario {
+    background-color: #0d3b66;
+}
+
+body.dark-mode .comentarios button {
+    background-color: #61a5c2;
+}
+`;
+const style = document.createElement('style');
+style.innerHTML = cssDarkMode;
+document.head.appendChild(style);
